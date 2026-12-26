@@ -56,6 +56,8 @@ WARM = np.array([1.00, 0.88, 0.50], dtype=np.float32)
 GREEN_BOX = np.array([0.18, 0.78, 0.34], dtype=np.float32)
 BLUE_BOX = np.array([0.22, 0.48, 0.98], dtype=np.float32)
 SILVER = np.array([0.86, 0.90, 0.98], dtype=np.float32)
+PINK_BOX = np.array([0.95, 0.36, 0.68], dtype=np.float32)
+
 
 # Luminance-ordered ASCII ramp
 RAMP = " .,:;-~=+*^oxv%&#W@"
@@ -355,14 +357,15 @@ def build() -> SceneData:
         )
 
     # presents: boxes with a crossed ribbon and a bow around the base
-    gifts = [
-        (0.3, 0.96, 0.25, 0.20, 0.24, 0.4, RED, GOLD),
-        (1.4, 1.02, 0.23, 0.23, 0.22, 0.9, BLUE_BOX, SILVER),
-        (2.5, 0.95, 0.28, 0.16, 0.22, 1.0, GOLD, RED),
-        (3.6, 1.00, 0.22, 0.22, 0.22, 0.3, RED, WHITE),
-        (4.6, 0.95, 0.25, 0.19, 0.25, 0.1, GREEN_BOX, RED),
-        (5.5, 1.02, 0.22, 0.20, 0.21, 0.7, BLUE_BOX, GOLD),
+        gifts = [
+        (0.3, 0.96, 0.25, 0.20, 0.24, 0.4, PINK_BOX, GOLD),
+        (1.4, 1.02, 0.23, 0.23, 0.22, 0.9, PINK_BOX, SILVER),
+        (2.5, 0.95, 0.28, 0.16, 0.22, 1.0, PINK_BOX, WHITE),
+        (3.6, 1.00, 0.22, 0.22, 0.22, 0.3, PINK_BOX, GOLD),
+        (4.6, 0.95, 0.25, 0.19, 0.25, 0.1, PINK_BOX, WHITE),
+        (5.5, 1.02, 0.22, 0.20, 0.21, 0.7, PINK_BOX, SILVER),
     ]
+
     loop = fib_sphere(64)
     for g_idx, (a, dist, w, h, d, rot, body, rib) in enumerate(gifts):
         areas = np.array([w * d, h * d, h * d, h * w, h * w])
